@@ -1,0 +1,35 @@
+{
+  "name": "acpmux",
+  "version": "0.1.0",
+  "description": "Persistent local session multiplexer for the Agent Client Protocol",
+  "type": "module",
+  "bin": {
+    "acpmux": "build/src/cli.js"
+  },
+  "files": [
+    "build/src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "clean": "node scripts/clean.mjs",
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test build/test/*.test.js",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "keywords": [
+    "acp",
+    "agent-client-protocol",
+    "multiplexer"
+  ],
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}
